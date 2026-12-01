@@ -513,7 +513,7 @@ function result(animate){
   const cond=[['학과',st.dep],['학년',st.grade],['희망 직무',st.job==='?'?'아직 모름':st.job],['참여 방식',fSel().join(', ')||'선택 안 함']];
   let h='<div class="rtop"><div><div class="eyebrow ln"><span>추천 결과</span></div><h2>'+L('<em>'+esc(st.dep)+'</em> '+esc(st.grade)+'에게\n맞는 선샤인 프로그램')+'</h2><div class="cond f">'+cond.map(c=>'<span><b>'+c[0]+'</b>'+esc(c[1])+'</span>').join('')+'</div></div></div>';
   h+='<section class="sec"><h3>내 진로 고민에 맞는 선샤인 프로그램 TOP3</h3>';
-  const card=(x,i)=>{const a=W_WORRY*x.w,b=W_METHOD*x.m,c=W_SENIOR*x.s;const tp=tipRow(x,R,a,b,c);return '<article class="pc"><div class="tg"><span class="rk">'+(i+1)+'위</span>'+(x.wq?'<span class="wq">'+esc(x.wq)+'</span>':'')+'</div><div class="nm">'+esc(x.p.n)+'</div><div class="why">'+esc(x.why)+'</div><span class="sp"></span>'+tp.tot+
+  const card=(x,i)=>{const a=W_WORRY*x.w,b=W_METHOD*x.m,c=W_SENIOR*x.s;const tp=tipRow(x,R,a,b,c);return '<article class="pc"><div class="tg"><span class="rk">'+(i+1)+'위</span></div><div class="nm">'+esc(x.p.n)+'</div>'+(x.wq?'<div class="tg"><span class="wq">'+esc(x.wq)+'</span></div>':'')+'<div class="why">'+esc(x.why)+'</div><span class="sp"></span>'+tp.tot+
     '<div class="stack"><i class="a" style="width:'+a+'%"></i><i class="b" style="width:'+b+'%"></i><i class="c" style="width:'+c+'%"></i></div><div class="leg">'+tp.leg+'</div>'+
     '<div class="ft"><span class="meta">'+esc([x.p.m.join(', '),per(x.p)].filter(Boolean).join(' · '))+'</span>'+link(x.p)+'</div></article>';};
   const moreTx='더보기';
