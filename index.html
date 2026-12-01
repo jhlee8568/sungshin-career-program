@@ -456,16 +456,16 @@ function count(n){return n===4?(wSel().length?wSel().length+'개 선택':''):n==
 /* 단계 화면: 단계가 바뀔 때만 통째로 그림 */
 function step(animate){
   const n=st.scr; let T='',P='',B='';
-  if(n===1){T='어느 학과에\n다니고 있나요?'; P='학과가 같은 선배를 찾는 데 써요. 목록에서 고르거나 이름으로 검색해요.';
+  if(n===1){T='어느 학과에\n다니고 있나요?'; P='같은 학과 선배를 찾을게요.';
     B='<div class="search"><label>'+ICON['search']+'<input id="depq" type="search" placeholder="학과 이름 검색" aria-label="학과 이름 검색" value="'+esc(st.q)+'" autocomplete="off"></label></div><div id="deplist" class="s">'+depRows()+'</div>';}
-  else if(n===2){T='지금 몇 학년인가요?'; P='내 학년이 신청할 수 있는 프로그램만 추천해요.';
+  else if(n===2){T='지금 몇 학년인가요?'; P='신청할 수 있는 프로그램만 보여드려요.';
     B='<div class="rows s">'+S(['1학년','2학년','3학년','4학년','졸업생'].map(g=>'<button type="button" class="row" data-a="grade" data-v="'+g+'" aria-pressed="'+(st.grade===g)+'">'+em(IC_GRADE[g])+'<span class="tx">'+g+'</span></button>'))+'</div>';}
-  else if(n===3){T='하고 싶은 일을\n선택해 주세요'; P='같은 일을 하고 있는 선배들의 활동을 참고해요. 숫자는 그 일을 하고 있는 서울권 4년제 졸업 선배 수예요.';
+  else if(n===3){T='하고 싶은 일을\n선택해 주세요'; P='같은 일을 하는 선배를 찾을게요.';
     const all=[['?',null]].concat(JOBS.map(j=>[j[0],j[1]]));
     B='<div class="cards s">'+S(all.map(([j,c])=>'<button type="button" class="cj" data-a="job" data-v="'+esc(j)+'" aria-pressed="'+(st.job===j)+'"><b>'+(j==='?'?'아직 몰라요':esc(j))+'</b><small>'+(j==='?'?'직무 없이 선배를 찾아요':'선배 '+c.toLocaleString()+'명')+'</small><img src="img/jobs/'+IMG[j==='?'?'아직 모름':j]+'.webp" alt="" width="200" height="200" decoding="async"></button>'))+'</div>';}
-  else if(n===4){T='지금 진로 고민이\n무엇인가요?'; P='여러 개 골라도 돼요. 고른 고민에 필요한 프로그램을 먼저 추천해요.';
+  else if(n===4){T='지금 진로 고민이\n무엇인가요?'; P='여러 개 골라도 돼요.';
     B='<div class="rows s">'+S(WO.map(w=>'<button type="button" class="row" data-a="worry" data-v="'+w[0]+'" aria-pressed="'+(!!st.worries[w[0]])+'">'+em(IC_WORRY[w[0]])+'<span class="tx">'+esc(w[1])+'</span></button>'))+'</div>';}
-  else if(n===5){T='어떤 방식으로\n참여하고 싶나요?'; P='여러 개 골라도 돼요. 고른 방식의 프로그램에 점수를 더 줘요. 고르지 않아도 돼요.';
+  else if(n===5){T='어떤 방식으로\n참여하고 싶나요?'; P='여러 개 골라도 돼요. 안 골라도 괜찮아요.';
     B='<div class="rows s">'+S(['<button type="button" class="row" data-a="noform" aria-pressed="'+(!!st.noForm)+'"><span class="ic" aria-hidden="true">'+IC_NONE+'</span><span class="tx">선택 안 함</span></button>'].concat(FM.map(f=>'<button type="button" class="row" data-a="form" data-v="'+esc(f)+'" aria-pressed="'+(!!st.forms[f])+'">'+em(IC_FORM[f])+'<span class="tx">'+esc(f)+'</span></button>')))+'</div>';}
   $('#side').innerHTML='<div class="no f"><span><b>STEP 0'+n+'</b> / 05</span><span class="track"><i style="transform:scaleX('+(n/5)+')"></i></span></div><h2>'+L(T)+'</h2><p class="f">'+esc(P)+'</p>'+(chips(n)?'<div class="chips f">'+chips(n)+'</div>':'');
   $('#bh').innerHTML='<div class="bt f"><b>'+BOX[n]+'</b><small id="cnt">'+count(n)+'</small></div>';
@@ -531,7 +531,7 @@ function go(p){st.p=p; $('#stage').dataset.p=p; $('#hact').hidden=p!==2;}
 /* 로딩: 결과 화면이 나오기 전에 계산 단계를 잠깐 보여줌 */
 const LD={t:[]};
 (function(){let s=11; const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff;};
-  const n=150, R=80, P=[]; for(let i=0;i<n;i++){const r=R*Math.sqrt((i+.5)/n), th=i*2.39996; P.push({x:r*Math.cos(th),y:r*Math.sin(th),p:rnd()<.3,t:300+rnd()*1300});}
+  const n=150, R=80, P=[]; for(let i=0;i<n;i++){const r=R*Math.sqrt((i+.5)/n), th=i*2.39996; P.push({x:r*Math.cos(th),y:r*Math.sin(th),p:rnd()<.3,t:300+rnd()*2300});}
   const E=[]; for(let a=0;a<n;a++) if(P[a].p) for(let b=a+1;b<n;b++) if(P[b].p){const d=Math.hypot(P[a].x-P[b].x,P[a].y-P[b].y); if(d<31) E.push([a,b,Math.max(P[a].t,P[b].t)+120]);}
   LD.P=P; LD.E=E;})();
 function drawLoad(t){
@@ -556,10 +556,10 @@ function loadResult(){
   T.forEach(([id,tx])=>{const li=$('#'+id); li.textContent=tx; li.classList.remove('on');});
   el.hidden=false; void el.offsetWidth; el.classList.add('on'); runLoad();
   const at=(ms,f)=>LD.t.push(setTimeout(f,ms));
-  T.forEach(([id],i)=>at(450+i*620,()=>$('#'+id).classList.add('on')));
+  T.forEach(([id],i)=>at(700+i*1000,()=>$('#'+id).classList.add('on')));
   at(500,()=>{const sg=$('#stage'); sg.style.transition='none'; go(2); $('#hact').hidden=true; $('#res').scrollTop=0; void sg.offsetWidth; sg.style.transition='';});
-  at(2600,()=>{el.classList.remove('on'); $('#hact').hidden=false; play($('#res'));});
-  at(3050,()=>{cancelAnimationFrame(LD.raf); el.hidden=true; st.busy=0; LD.t=[];});
+  at(4000,()=>{el.classList.remove('on'); $('#hact').hidden=false; play($('#res'));});
+  at(4450,()=>{cancelAnimationFrame(LD.raf); el.hidden=true; st.busy=0; LD.t=[];});
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'); if(!b||b.disabled) return;
