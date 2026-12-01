@@ -196,7 +196,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .load{position:fixed;inset:0;z-index:25;background:var(--bg);display:grid;place-items:center;padding:0 var(--gx);opacity:0;transition:opacity .4s}
 .load.on{opacity:1}
 .lin{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
-.lcv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 330px 210px at 50% 50%,transparent 40%,#000 100%);mask-image:radial-gradient(ellipse 330px 210px at 50% 50%,transparent 40%,#000 100%)}
+.lsp{position:relative;width:40px;height:40px;animation:lsp 1s steps(8) infinite}
+.lsp i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--pri);transform:rotate(calc(var(--i)*45deg)) translateY(-16px);opacity:calc(.12 + var(--i)*.125)}
+@keyframes lsp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lsp{animation:none}}
 .lin{position:relative;z-index:1}
 .lt{font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.3}
 .lsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:var(--t2);color:var(--ink2)}
@@ -281,7 +284,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </head>
 <body>
 <header class="hd"><button type="button" class="brand" data-a="home" aria-label="Sunshine 처음 화면">Sunshine</button><div class="refs"><a href="algorithm.html">구조도</a></div><div class="hact" id="hact" hidden><button type="button" class="btn line sm" data-a="go" data-v="5">다시 선택하기</button><button type="button" class="btn pri sm" data-a="reset">처음부터</button></div></header>
-<div class="load" id="load" hidden role="status"><canvas class="lcv" id="lcv" aria-hidden="true"></canvas><div class="lin"><b class="lt">추천 결과를 만들고 있어요</b><ul class="lsteps"><li id="l1"></li><li id="l2"></li><li id="l3"></li></ul></div></div>
+<div class="load" id="load" hidden role="status"><div class="lin"><div class="lsp" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div><b class="lt">추천 결과를 만들고 있어요</b><ul class="lsteps"><li id="l1"></li><li id="l2"></li><li id="l3"></li></ul></div></div>
 <div class="stage" id="stage" data-p="0">
   <section class="pane home in-anim" id="home">
     <canvas class="dots" id="dots" aria-hidden="true"></canvas>
@@ -494,18 +497,10 @@ const PN={P1:'자기 이해',P2:'직무·산업 정보',P3:'선배·현직자 �
 const pctS=v=>Math.round(v*100)+'%';
 function tr(k,v){return '<div class="tr"><span>'+k+'</span><span>'+v+'</span></div>';}
 function tipRow(x,R,a,b,c){
-  const ws=R.codes.map(cd=>WO.find(w=>w[0]===cd)[1]);
-  const purp=Object.keys(x.p.tg).filter(k=>x.p.tg[k]>0).sort((p,q)=>x.p.tg[q]-x.p.tg[p]).map(k=>PN[k]);
-  const t1=(ws.length?'내가 고른 진로 고민과 이 프로그램의 목적이 얼마나 잘 맞는지 보여주는 점수예요. '+W_WORRY+'점 만점이에요.':'고민을 고르지 않아 0점이에요.')+
-    '<div style="margin-top:8px">'+tr('프로그램 목적',esc(purp.join(', ')||'없음'))+'</div>';
-  const t2=(!R.forms.length?'참여 방식을 고르지 않아 0점이에요.':x.m?'내가 고른 참여 방식과 같아서 '+W_METHOD+'점이에요.':'내가 고른 참여 방식과 달라서 0점이에요.')+
-    '<div style="margin-top:8px">'+(R.forms.length?tr('내가 고른 방식',esc(R.forms.join(', '))):'')+tr('이 프로그램',esc(x.p.m.join(', ')||'정보 없음'))+'</div>';
-  const src=x.sr.src, same=/ 활동$/.test(src), A0=x.sr.act;
-  const grpTx=r=>r.from==='전체'?'서울권 졸업생 전체':'같은 '+r.from+' 선배';
-  const t3='나와 비슷한 선배들이 같은 종류의 활동을 얼마나 도움 됐다고 답했는지 보여주는 점수예요. '+W_SENIOR+'점 만점이에요.'+
-    (same?'<div style="margin-top:8px">'+tr('같은 활동',esc(src.replace(/ 활동$/,'')))+tr('참여한 선배',A0.part.toLocaleString()+'명 중 '+A0.help.toLocaleString()+'명 도움')+(A0.wide?tr('계산한 선배',esc(grpTx(A0))):'')+'</div>':
-     '<div style="margin-top:8px">선배 설문에 같은 종류의 활동이 없어서, 목적이 비슷한 활동의 결과를 대신 썼어요.</div>');
-  const t4='고민, 참여 방식, 선배 점수를 더한 값이에요. 100점 만점이에요.';
+  const t1=R.codes.length?'고민과 프로그램 목적이 잘 맞을수록 높아요. '+W_WORRY+'점 만점이에요.':'고민을 고르지 않아 0점이에요.';
+  const t2=!R.forms.length?'참여 방식을 고르지 않아 0점이에요.':x.m?'고른 참여 방식과 같아 '+W_METHOD+'점이에요.':'고른 참여 방식과 달라 0점이에요.';
+  const t3='비슷한 선배가 도움 됐다고 답할수록 높아요. '+W_SENIOR+'점 만점이에요.';
+  const t4='고민 · 방식 · 선배 점수를 더했어요. 100점 만점이에요.';
   const L=(cls,k,v,t)=>'<span class="lg '+cls+'" tabindex="0">'+k+' <b>'+v+'</b><span class="tip" role="tooltip">'+t+'</span></span>';
   return {tot:'<div class="leg tot"><span class="lg t" tabindex="0" aria-label="총점"><b>'+x.score.toFixed(1)+'</b><small>/ 100점</small><span class="tip" role="tooltip">'+t4+'</span></span></div>',leg:L('a','고민',a.toFixed(1),t1)+L('b','방식',b,t2)+L('c','선배',c.toFixed(1),t3)};
 }
@@ -532,31 +527,8 @@ function go(p){st.p=p; $('#stage').dataset.p=p; $('#hact').hidden=p!==2;}
 /* 로딩: 결과 화면이 나오기 전에 계산 단계를 잠깐 보여줌 */
 const LD={t:[]};
 /* 그래픽: 가운데에서 바깥으로 퍼져 나가는 보라색 입자 */
-function buildLoad(){
-  const cv=$('#lcv'), w=cv.clientWidth, h=cv.clientHeight; if(!w||!h) return false;
-  const cs=getComputedStyle(document.documentElement), pri=cs.getPropertyValue('--pri').trim()||'#6348AE';
-  if(LD.w===w&&LD.h===h&&LD.pri===pri) return true;
-  const r=Math.min(window.devicePixelRatio||1,2); cv.width=w*r; cv.height=h*r;
-  let s=7; const rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-  const far=Math.hypot(w/2,h/2), M=Math.round(Math.min(1100,Math.max(420,w*h/1100))), P=[];
-  for(let i=0;i<M;i++){const big=rnd()<.12; const q=Math.pow(rnd(),.75); P.push({b:q*2300+rnd()*900,a:rnd()*6.2832,r0:24+far*q*.98,D:36+rnd()*64,L:1500+rnd()*1300,z:big?2.2+rnd()*1.6:.8+rnd()*1.2,o:[1,.6,.35][Math.floor(rnd()*3)]*(big?.55:.9),sw:(rnd()-.5)*.06});}
-  Object.assign(LD,{w,h,r,pri,P}); return true;
-}
-function drawLoad(t){
-  const cv=$('#lcv'), c=cv.getContext('2d'), {w,h,r,pri,P}=LD;
-  c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.fillStyle=pri;
-  for(const p of P){const u=(t-p.b)/p.L; if(u<=0||u>=1) continue;
-    const e=1-Math.pow(1-u,2.4), d=p.r0+p.D*e, a=p.a+p.sw*e;
-    c.globalAlpha=p.o*Math.pow(Math.sin(u*3.1416),.7); c.beginPath(); c.arc(w/2+Math.cos(a)*d,h/2+Math.sin(a)*d,p.z*(.6+.6*e),0,6.2832); c.fill();}
-  c.globalAlpha=1;
-}
-function runLoad(){
-  if(!buildLoad()) return;
-  let calm=false; try{calm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-  if(calm){drawLoad(2400); return;}
-  const t0=performance.now(); cancelAnimationFrame(LD.raf); const f=()=>{const t=performance.now()-t0; drawLoad(t); LD.raf=t<5200?requestAnimationFrame(f):0;}; f();
-}
-function stopLoad(){cancelAnimationFrame(LD.raf); LD.t.forEach(clearTimeout); LD.t=[]; const el=$('#load'); el.classList.remove('on'); el.hidden=true; st.busy=0;}
+function runLoad(){}
+function stopLoad(){LD.t.forEach(clearTimeout); LD.t=[]; const el=$('#load'); el.classList.remove('on'); el.hidden=true; st.busy=0;}
 function loadResult(){
   if(st.busy) return; st.busy=1; st.moreTop=false; st.more={}; result(false);
   const R=st.R, el=$('#load'), T=[['l1','신청할 수 있는 프로그램 '+R.E.list.length+'개 확인'],['l2','비슷한 선배 '+R.sim.n.toLocaleString()+'명 찾기'],['l3','고민 · 참여 방식 · 선배 점수 계산']];
@@ -566,7 +538,7 @@ function loadResult(){
   T.forEach(([id],i)=>at(700+i*1000,()=>$('#'+id).classList.add('on')));
   at(500,()=>{const sg=$('#stage'); sg.style.transition='none'; go(2); $('#hact').hidden=true; $('#res').scrollTop=0; void sg.offsetWidth; sg.style.transition='';});
   at(4000,()=>{el.classList.remove('on'); $('#hact').hidden=false; play($('#res'));});
-  at(4450,()=>{cancelAnimationFrame(LD.raf); el.hidden=true; st.busy=0; LD.t=[];});
+  at(4450,()=>{el.hidden=true; st.busy=0; LD.t=[];});
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'); if(!b||b.disabled) return;
