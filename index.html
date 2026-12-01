@@ -137,15 +137,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .pc{background:var(--surface);border-radius:36px;corner-shape:squircle;padding:28px 28px 26px;display:flex;flex-direction:column;gap:14px;min-height:340px;box-shadow:0 1px 0 var(--hair);transition:transform .6s var(--out),box-shadow .6s}
 .pc:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--hair),0 30px 60px -40px rgba(70,52,130,.35)}
-.pc .rk{align-self:flex-start;font-size:var(--t1);font-weight:600;color:var(--mut);border:1px solid var(--hair);border-radius:999px;padding:2px 10px}
+.pc .tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pc .rk{flex:none;font-size:var(--t1);font-weight:600;color:var(--mut);border:1px solid var(--hair);border-radius:999px;padding:2px 10px}
 .leg.tot{justify-content:flex-start}
 .leg.tot .lg{display:inline-flex;align-items:baseline;gap:6px;border-bottom:0;padding-bottom:0}
 .tot .lg>b{font-family:Inter,sans-serif;font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--pri)}
 .tot .lg>small{font-size:var(--t1);font-weight:600;color:var(--mut)}
 .tot .tip{bottom:calc(100% + 10px);left:-12px}
 .pc .nm{font-size:var(--t4);font-weight:700;line-height:1.38;letter-spacing:-.02em}
-.pc .wq{display:flex}
-.pc .wq span{font-size:var(--t1);font-weight:600;color:var(--pri);background:var(--pri-soft);border-radius:999px;padding:4px 11px;line-height:1.4}
+.pc .wq{font-size:var(--t1);font-weight:600;color:var(--pri);background:var(--pri-soft);border-radius:999px;padding:3px 11px;line-height:1.6}
 .pc .why{font-size:var(--t2);color:var(--ink2);line-height:1.5}
 .pc .sp{flex:1}
 .stack{display:flex;height:8px;border-radius:8px;overflow:hidden;background:var(--soft)}
@@ -506,14 +506,14 @@ function tipRow(x,R,a,b,c){
      '<div style="margin-top:8px">선배 설문에 같은 종류의 활동이 없어서, 목적이 비슷한 활동의 결과를 대신 썼어요.</div>');
   const t4='고민, 참여 방식, 선배 점수를 더한 값이에요. 100점 만점이에요.';
   const L=(cls,k,v,t)=>'<span class="lg '+cls+'" tabindex="0">'+k+' <b>'+v+'</b><span class="tip" role="tooltip">'+t+'</span></span>';
-  return {tot:'<div class="leg tot"><span class="lg t" tabindex="0"><small>총점</small><b>'+x.score.toFixed(1)+'</b><small>/ 100점</small><span class="tip" role="tooltip">'+t4+'</span></span></div>',leg:L('a','고민',a.toFixed(1),t1)+L('b','방식',b,t2)+L('c','선배',c.toFixed(1),t3)};
+  return {tot:'<div class="leg tot"><span class="lg t" tabindex="0" aria-label="총점"><b>'+x.score.toFixed(1)+'</b><small>/ 100점</small><span class="tip" role="tooltip">'+t4+'</span></span></div>',leg:L('a','고민',a.toFixed(1),t1)+L('b','방식',b,t2)+L('c','선배',c.toFixed(1),t3)};
 }
 function result(animate){
   const R=recommend(st);
   const cond=[['학과',st.dep],['학년',st.grade],['희망 직무',st.job==='?'?'아직 모름':st.job],['참여 방식',fSel().join(', ')||'선택 안 함']];
   let h='<div class="rtop"><div><div class="eyebrow ln"><span>추천 결과</span></div><h2>'+L('<em>'+esc(st.dep)+'</em> '+esc(st.grade)+'에게\n맞는 선샤인 프로그램')+'</h2><div class="cond f">'+cond.map(c=>'<span><b>'+c[0]+'</b>'+esc(c[1])+'</span>').join('')+'</div></div></div>';
   h+='<section class="sec"><h3>내 진로 고민에 맞는 선샤인 프로그램 TOP3</h3>';
-  const card=(x,i)=>{const a=W_WORRY*x.w,b=W_METHOD*x.m,c=W_SENIOR*x.s;const tp=tipRow(x,R,a,b,c);return '<article class="pc"><span class="rk">'+(i+1)+'위</span><div class="nm">'+esc(x.p.n)+'</div>'+(x.wq?'<div class="wq"><span>'+esc(x.wq)+'</span></div>':'')+'<div class="why">'+esc(x.why)+'</div><span class="sp"></span>'+tp.tot+
+  const card=(x,i)=>{const a=W_WORRY*x.w,b=W_METHOD*x.m,c=W_SENIOR*x.s;const tp=tipRow(x,R,a,b,c);return '<article class="pc"><div class="tg"><span class="rk">'+(i+1)+'위</span>'+(x.wq?'<span class="wq">'+esc(x.wq)+'</span>':'')+'</div><div class="nm">'+esc(x.p.n)+'</div><div class="why">'+esc(x.why)+'</div><span class="sp"></span>'+tp.tot+
     '<div class="stack"><i class="a" style="width:'+a+'%"></i><i class="b" style="width:'+b+'%"></i><i class="c" style="width:'+c+'%"></i></div><div class="leg">'+tp.leg+'</div>'+
     '<div class="ft"><span class="meta">'+esc([x.p.m.join(', '),per(x.p)].filter(Boolean).join(' · '))+'</span>'+link(x.p)+'</div></article>';};
   const moreTx='더보기';
