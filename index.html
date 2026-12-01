@@ -192,11 +192,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .sec #morewrap .top3{margin-top:0}
 .morebar{display:flex;justify-content:center;margin-top:24px}
 .morebar .btn{background:var(--surface)}
-/* 로딩: 회색 점(선배) 중 보라 점(나와 비슷한 선배)이 켜짐 */
+/* 로딩: 홈 화면과 같은 점 배경. 가운데에서 바깥으로 보라 점이 번짐 */
 .load{position:fixed;inset:0;z-index:25;background:var(--bg);display:grid;place-items:center;padding:0 var(--gx);opacity:0;transition:opacity .4s}
 .load.on{opacity:1}
 .lin{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
-.lcv{width:190px;height:190px;display:block}
+.lcv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 360px 240px at 50% 50%,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse 360px 240px at 50% 50%,transparent 45%,#000 100%)}
+.lin{position:relative;z-index:1}
 .lt{font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.3}
 .lsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:var(--t2);color:var(--ink2)}
 .lsteps li{display:flex;align-items:center;gap:10px;opacity:.28;transition:opacity .5s}
@@ -280,7 +281,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </head>
 <body>
 <header class="hd"><button type="button" class="brand" data-a="home" aria-label="Sunshine 처음 화면">Sunshine</button><div class="refs"><a href="algorithm.html">구조도</a></div><div class="hact" id="hact" hidden><button type="button" class="btn line sm" data-a="go" data-v="5">다시 선택하기</button><button type="button" class="btn pri sm" data-a="reset">처음부터</button></div></header>
-<div class="load" id="load" hidden role="status"><div class="lin"><canvas class="lcv" id="lcv" aria-hidden="true"></canvas><b class="lt">추천 결과를 만들고 있어요</b><ul class="lsteps"><li id="l1"></li><li id="l2"></li><li id="l3"></li></ul></div></div>
+<div class="load" id="load" hidden role="status"><canvas class="lcv" id="lcv" aria-hidden="true"></canvas><div class="lin"><b class="lt">추천 결과를 만들고 있어요</b><ul class="lsteps"><li id="l1"></li><li id="l2"></li><li id="l3"></li></ul></div></div>
 <div class="stage" id="stage" data-p="0">
   <section class="pane home in-anim" id="home">
     <canvas class="dots" id="dots" aria-hidden="true"></canvas>
@@ -530,24 +531,32 @@ function result(animate){
 function go(p){st.p=p; $('#stage').dataset.p=p; $('#hact').hidden=p!==2;}
 /* 로딩: 결과 화면이 나오기 전에 계산 단계를 잠깐 보여줌 */
 const LD={t:[]};
-(function(){let s=11; const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff;};
-  const n=150, R=80, P=[]; for(let i=0;i<n;i++){const r=R*Math.sqrt((i+.5)/n), th=i*2.39996; P.push({x:r*Math.cos(th),y:r*Math.sin(th),p:rnd()<.3,t:300+rnd()*2300});}
-  const E=[]; for(let a=0;a<n;a++) if(P[a].p) for(let b=a+1;b<n;b++) if(P[b].p){const d=Math.hypot(P[a].x-P[b].x,P[a].y-P[b].y); if(d<31) E.push([a,b,Math.max(P[a].t,P[b].t)+120]);}
-  LD.P=P; LD.E=E;})();
+/* 그래픽: 홈 화면과 같은 점 배경(선배 1명 = 점 1개). 가운데에서 바깥으로 보라 점(나와 비슷한 선배)이 번짐 */
+function buildLoad(){
+  const cv=$('#lcv'), w=cv.clientWidth, h=cv.clientHeight; if(!w||!h) return false;
+  const cs=getComputedStyle(document.documentElement), gray=cs.getPropertyValue('--mut').trim()||'#80848f', pri=cs.getPropertyValue('--pri').trim()||'#6348AE';
+  if(LD.w===w&&LD.h===h&&LD.gray===gray) return true;
+  const r=Math.min(window.devicePixelRatio||1,2); cv.width=w*r; cv.height=h*r;
+  const N=14673, cols=Math.round(Math.sqrt(N*w/h)), rows=Math.ceil(N/cols), cw=w/cols, ch=h/rows, d=Math.max(.7,Math.min(1.1,cw*.12));
+  let s=7; const rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const bg=document.createElement('canvas'); bg.width=w*r; bg.height=h*r; const b=bg.getContext('2d'); b.setTransform(r,0,0,r,0,0); b.globalAlpha=.28; b.fillStyle=gray;
+  const P=[], far=Math.hypot(w/2,h/2);
+  for(let i=0;i<N;i++){const x=(i%cols+.5+(rnd()-.5)*.7)*cw, y=(Math.floor(i/cols)+.5+(rnd()-.5)*.7)*ch; b.fillRect(x-d,y-d,d*2,d*2);
+    if(rnd()<.06) P.push({x,y,t:250+Math.hypot(x-w/2,y-h/2)/far*2900+rnd()*450});}
+  Object.assign(LD,{w,h,r,d,gray,pri,bg,P}); return true;
+}
 function drawLoad(t){
-  const cv=$('#lcv'), r=Math.min(window.devicePixelRatio||1,2), W=190; if(cv.width!==W*r){cv.width=W*r; cv.height=W*r;}
-  const c=cv.getContext('2d'), k=v=>Math.max(0,Math.min(1,v)); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,W,W); c.translate(W/2,W/2); c.rotate(t*.00007);
-  c.strokeStyle=LD.pri; c.lineWidth=1;
-  for(const [a,b,te] of LD.E){const q=k((t-te)/500); if(!q) continue; c.globalAlpha=q*.4; c.beginPath(); c.moveTo(LD.P[a].x,LD.P[a].y); c.lineTo(LD.P[b].x,LD.P[b].y); c.stroke();}
-  for(const p of LD.P){const q=p.p?k((t-p.t)/450):0, e=1-(1-q)*(1-q);
-    if(e<1){c.globalAlpha=.3*(1-e); c.fillStyle=LD.gray; c.beginPath(); c.arc(p.x,p.y,2,0,6.2832); c.fill();}
-    if(e>0){c.globalAlpha=e; c.fillStyle=LD.pri; c.beginPath(); c.arc(p.x,p.y,2+1.1*e,0,6.2832); c.fill();}}
+  const cv=$('#lcv'), c=cv.getContext('2d'), {w,h,r,d,pri,bg,P}=LD;
+  c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.drawImage(bg,0,0); c.setTransform(r,0,0,r,0,0); c.fillStyle=pri;
+  for(const p of P){const q=(t-p.t)/700; if(q<=0) continue; const k=q>=1?1:1-(1-q)*(1-q)*(1-q), pop=q<1?Math.sin(q*3.1416)*.6:0;
+    c.globalAlpha=.62*k; c.beginPath(); c.arc(p.x,p.y,d*(1.25+pop),0,6.2832); c.fill();}
+  c.globalAlpha=1;
 }
 function runLoad(){
-  const cs=getComputedStyle(document.documentElement); LD.gray=cs.getPropertyValue('--mut').trim()||'#80848f'; LD.pri=cs.getPropertyValue('--pri').trim()||'#6348AE';
+  if(!buildLoad()) return;
   let calm=false; try{calm=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
   if(calm){drawLoad(1e5); return;}
-  const t0=performance.now(); cancelAnimationFrame(LD.raf); const f=()=>{drawLoad(performance.now()-t0); LD.raf=requestAnimationFrame(f);}; f();
+  const t0=performance.now(); cancelAnimationFrame(LD.raf); const f=()=>{const t=performance.now()-t0; drawLoad(t); LD.raf=t<4600?requestAnimationFrame(f):0;}; f();
 }
 function stopLoad(){cancelAnimationFrame(LD.raf); LD.t.forEach(clearTimeout); LD.t=[]; const el=$('#load'); el.classList.remove('on'); el.hidden=true; st.busy=0;}
 function loadResult(){
