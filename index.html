@@ -97,6 +97,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .search input:focus{border-color:var(--pri-line);background:var(--surface)}
 .search input::placeholder{color:var(--mut)}
 .search svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+#deplist>.rows:first-child{padding-top:16px}
 .gl{font-size:var(--t1);font-weight:600;color:var(--mut);padding:18px 12px 6px;letter-spacing:.02em}
 .row{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;text-align:left;font-size:var(--t3);padding:0 18px 0 12px;border-radius:20px;corner-shape:squircle;background:var(--soft);border:1.5px solid transparent;transition:background .25s,border-color .25s,color .25s,transform .4s var(--out)}
 .row:hover{background:var(--pri-soft)}
@@ -181,6 +182,28 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .none{font-size:var(--t2);color:var(--mut);padding-top:4px}
 .fine{font-size:var(--t1);color:var(--mut);line-height:1.8}
 
+/* 더보기 */
+#morewrap{margin-top:20px}
+.sec #morewrap .top3{margin-top:0}
+.mnote{margin:14px 4px 0}
+.morebar{display:flex;justify-content:center;margin-top:24px}
+.morebar .btn{background:var(--surface)}
+/* 로딩: 회색 점(선배) 중 보라 점(나와 비슷한 선배)이 켜짐 */
+.load{position:fixed;inset:0;z-index:25;background:var(--bg);display:grid;place-items:center;padding:0 var(--gx);opacity:0;transition:opacity .4s}
+.load.on{opacity:1}
+.lin{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.ldots{display:grid;grid-template-columns:repeat(9,6px);gap:11px}
+.ldots i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.3}
+.load.on .ldots i.p{animation:lp .9s var(--out) both;animation-delay:calc(var(--d)*1ms)}
+@keyframes lp{to{background:var(--pri);opacity:1;transform:scale(1.4)}}
+.lt{font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.3}
+.lsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:var(--t2);color:var(--ink2)}
+.lsteps li{display:flex;align-items:center;gap:10px;opacity:.28;transition:opacity .5s}
+.lsteps li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--hair);background:var(--surface) center/11px no-repeat;transition:background-color .4s,border-color .4s}
+.lsteps li.on{opacity:1}
+.lsteps li.on::before{background-color:var(--pri);border-color:var(--pri);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.load.on .ldots i.p{animation:none;background:var(--pri);opacity:1}}
+
 /* 등장 모션: 단계·화면이 바뀔 때만 (선택할 때는 재생하지 않음) */
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .ln>span{display:inline-block}
@@ -214,7 +237,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media (max-width:1100px){
   :root{--gx:clamp(20px,6vw,56px)}
   .app{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding-top:92px;padding-bottom:20px;overflow-y:auto}
-  .side{flex:none;margin-top:0;max-width:none;gap:12px}
+  .side{flex:none;align-self:stretch;min-width:0;margin-top:0;max-width:none;gap:12px}
   .side h2{font-size:clamp(24px,4.4vw,34px);line-height:1.25}
   .side p{font-size:var(--t2);line-height:1.55;max-width:none}
   .side .chips{margin-top:2px}
@@ -230,11 +253,34 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   .bh{padding:24px 20px 10px}.bb{padding:4px 10px 12px}.bf{padding:14px 16px 18px}
   .refs{display:none}
   .home .meta{gap:18px}
+  /* 휴대폰: 고정 영역(머리·안내·버튼)을 줄여 선택지가 더 많이 보이게 */
+  .hd{height:60px}
+  .brand{font-size:18px}
+  .btn.sm{height:36px;padding:0 14px;font-size:13px}
+  .app{padding-top:60px;padding-bottom:12px;gap:12px}
+  .side{gap:6px}
+  .side .no .track{width:72px}
+  .side h2{font-size:21px;line-height:1.3}
+  .side h2 .ln{display:inline;overflow:visible}
+  .side h2 .ln+.ln::before{content:" "}
+  .side p{font-size:13px;line-height:1.45}
+  .side .chips{flex-wrap:nowrap;overflow-x:auto;min-height:0;margin-top:2px;scrollbar-width:none}
+  .side .chips span{flex:none;white-space:nowrap;padding:2px 9px}
+  .box{border-radius:26px;min-height:260px}
+  .bh{padding:16px 20px 6px}
+  .bt b{font-size:17px}
+  .bf{padding:10px 14px 12px}
+  .bf .btn{height:46px;padding:0 20px;font-size:15px}
+  .bf .btn.txt{padding:0 4px;font-size:13px}
+  .row{min-height:54px}
+  .rin{padding-top:84px;gap:48px}
+  .pc{min-height:0;padding:22px 22px 20px;border-radius:28px}
 }
 </style>
 </head>
 <body>
 <header class="hd"><button type="button" class="brand" data-a="home" aria-label="Sunshine 처음 화면">Sunshine</button><div class="refs"><a href="algorithm.html">구조도</a></div><div class="hact" id="hact" hidden><button type="button" class="btn line sm" data-a="go" data-v="5">다시 선택하기</button><button type="button" class="btn pri sm" data-a="reset">처음부터</button></div></header>
+<div class="load" id="load" hidden role="status"><div class="lin"><div class="ldots" id="ldots" aria-hidden="true"></div><b class="lt">추천 결과를 만들고 있어요</b><ul class="lsteps"><li id="l1"></li><li id="l2"></li><li id="l3"></li></ul></div></div>
 <div class="stage" id="stage" data-p="0">
   <section class="pane home in-anim" id="home">
     <canvas class="dots" id="dots" aria-hidden="true"></canvas>
@@ -266,6 +312,7 @@ const WORRY_MAX=1.5;      /* 고민 점수를 0~1로 맞출 때 나누는 고정
 const MIN_SENIOR=30;      /* 비슷한 선배 최소 인원 */
 const MIN_PART=20;        /* 도움 비율을 계산하는 최소 참여 인원. 모자라면 선배 조건을 하나씩 풀어서 계산 */
 const TOP1=3, TOP2=5;     /* 추천 1 프로그램 수, 추천 2 활동 수 */
+const TOP1_MAX=10, MIN_FIT=0.4;  /* 더보기: 최대 10위까지. 4위부터는 고민과 맞는 정도가 40% 이상인 프로그램만 */
 
 /* 진로 고민: 코드, 화면 문구, 선배 태그 비트(C1·C2·C4·C6만 있음) */
 const WO=[['C1','뭘 하고 싶은지 아직 모르겠어요',1],['C2','전공을 살릴지, 복수전공을 할지 고민돼요',2],['C3','선배들은 진로를 어떻게 정했는지 궁금해요',0],['C4','지금 고른 진로가 나한테 맞는지 확인하고 싶어요',4],['C5','진로를 생각하면 불안하고 의욕이 없어요',0],['C6','이제 본격적으로 취업 준비를 하고 싶어요',8]];
@@ -353,8 +400,10 @@ function recommend(q){
     return {p,raw,w,m,s,sr,score:W_WORRY*w+W_METHOD*m+W_SENIOR*s,wq:wc?WO.find(x=>x[0]===wc)[1]:'',why:wc?PURP[mp]+' 프로그램을 골랐어요.':'비슷한 선배들에게 도움이 된 활동과 같은 목적의 프로그램이에요.'};});
   scored.sort((a,b)=>b.score-a.score||a.p.n.localeCompare(b.p.n,'ko'));
   /* 1-3: 같은 종류(GOMS 활동명)는 1개만 */
-  const top=[], kinds=new Set();
-  for(const x of scored){if(top.length>=TOP1) break; if(kinds.has(x.p.k)) continue; kinds.add(x.p.k); top.push(x);}
+  const top=[], more=[], kinds=new Set();
+  for(const x of scored){if(top.length+more.length>=TOP1_MAX) break; if(kinds.has(x.p.k)) continue;
+    if(top.length<TOP1){kinds.add(x.p.k); top.push(x);}
+    else{if(codes.length&&x.w<MIN_FIT) continue; kinds.add(x.p.k); more.push(x);}}
   const used=new Set(top.map(x=>x.p.n)), scoreOf={}; scored.forEach(x=>scoreOf[x.p.n]=x.score);
   /* 2-3: 활동마다 선샤인 프로그램 연결 */
   const ranked=valid.slice().sort((a,b)=>b.rate-a.rate||b.part-a.part).slice(0,TOP2).map(r=>{
@@ -364,7 +413,7 @@ function recommend(q){
     progs.sort((a,b)=>scoreOf[b.n]-scoreOf[a.n]);
     return Object.assign({},r,{how,progs});});
   const best=valid.find(r=>r.rate===maxRate);
-  return {E,sim,top,ranked,total:D.prog.length,maxRate,best:best?an(best.name):'',codes,forms};
+  return {E,sim,top,more,ranked,total:D.prog.length,maxRate,best:best?an(best.name):'',codes,forms};
 }
 
 /* ===== 화면 ===== */
@@ -379,7 +428,9 @@ const IC_WORRY={C1:'question',C2:'arrows-split',C3:'compass',C4:'magnifying-glas
 const IC_FORM={'강의·특강':'microphone-stage','실습·워크숍':'wrench','온라인 강의':'monitor-play','진로·심리 검사':'puzzle-piece','모의 적성검사':'exam','멘토링':'handshake','상담·컨설팅':'chats-circle','스터디':'books','현장실습·인턴':'buildings','네트워킹·행사':'confetti'};
 const em=k=>'<span class="ic" aria-hidden="true">'+(ICON[k]||'')+'</span>';
 const BOX=[null,'학과 선택','학년 선택','희망 직무 선택','진로 고민 선택','프로그램 참여 방식 선택'];
-const st={p:0,scr:1,q:'',dep:'',job:'',grade:'',worries:{},forms:{},more:{}};
+const fresh=()=>({scr:1,q:'',dep:'',job:'',grade:'',worries:{},forms:{},more:{},noForm:false,moreTop:false});
+const st=Object.assign({p:0},fresh());
+const IC_NONE='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m88 104a87.56 87.56 0 0 1-20.41 56.28L71.72 60.4A88 88 0 0 1 216 128M40 128a87.56 87.56 0 0 1 20.41-56.28L184.28 195.6A88 88 0 0 1 40 128"/></g></svg>';
 const CHO='ㄱㄱㄴㄷㄷㄹㅁㅂㅂㅅㅅㅇㅈㅈㅊㅋㅌㅍㅎ';
 function cho(s){return [...s].map(ch=>{const c=ch.charCodeAt(0);return c>=0xAC00&&c<=0xD7A3?CHO[Math.floor((c-0xAC00)/588)]:ch;}).join('');}
 const DEPS=D.dep.map(d=>({col:d[0],name:d[1],cho:cho(d[1]).replace(/[^ㄱ-ㅎA-Za-z]/g,'')}));
@@ -400,7 +451,7 @@ function depRows(){
   const cols=[]; D.dep.forEach(d=>{if(!cols.includes(d[0])) cols.push(d[0]);});
   return cols.map(c=>'<div class="gl">'+esc(c)+'</div><div class="rows">'+hit.filter(d=>d.col===c).map(row).join('')+'</div>').join('');
 }
-function count(n){return n===4?(wSel().length?wSel().length+'개 선택':''):n===5?(fSel().length?fSel().length+'개 선택':''):'';}
+function count(n){return n===4?(wSel().length?wSel().length+'개 선택':''):n===5?(fSel().length?fSel().length+'개 선택':st.noForm?'선택 안 함':''):'';}
 
 /* 단계 화면: 단계가 바뀔 때만 통째로 그림 */
 function step(animate){
@@ -414,8 +465,8 @@ function step(animate){
     B='<div class="cards s">'+S(all.map(([j,c])=>'<button type="button" class="cj" data-a="job" data-v="'+esc(j)+'" aria-pressed="'+(st.job===j)+'"><b>'+(j==='?'?'아직 몰라요':esc(j))+'</b><small>'+(j==='?'?'직무 없이 선배를 찾아요':'선배 '+c.toLocaleString()+'명')+'</small><img src="img/jobs/'+IMG[j==='?'?'아직 모름':j]+'.webp" alt="" width="200" height="200" decoding="async"></button>'))+'</div>';}
   else if(n===4){T='지금 진로 고민이\n무엇인가요?'; P='여러 개 골라도 돼요. 고른 고민에 필요한 프로그램을 먼저 추천해요.';
     B='<div class="rows s">'+S(WO.map(w=>'<button type="button" class="row" data-a="worry" data-v="'+w[0]+'" aria-pressed="'+(!!st.worries[w[0]])+'">'+em(IC_WORRY[w[0]])+'<span class="tx">'+esc(w[1])+'</span></button>'))+'</div>';}
-  else if(n===5){T='어떤 방식으로\n참여하고 싶나요?'; P='여러 개 골라도 돼요. 고른 방식의 프로그램에 점수를 더 줘요.';
-    B='<div class="rows s">'+S(FM.map(f=>'<button type="button" class="row" data-a="form" data-v="'+esc(f)+'" aria-pressed="'+(!!st.forms[f])+'">'+em(IC_FORM[f])+'<span class="tx">'+esc(f)+'</span></button>'))+'</div>';}
+  else if(n===5){T='어떤 방식으로\n참여하고 싶나요?'; P='여러 개 골라도 돼요. 고른 방식의 프로그램에 점수를 더 줘요. 고르지 않아도 돼요.';
+    B='<div class="rows s">'+S(['<button type="button" class="row" data-a="noform" aria-pressed="'+(!!st.noForm)+'"><span class="ic" aria-hidden="true">'+IC_NONE+'</span><span class="tx">선택 안 함</span></button>'].concat(FM.map(f=>'<button type="button" class="row" data-a="form" data-v="'+esc(f)+'" aria-pressed="'+(!!st.forms[f])+'">'+em(IC_FORM[f])+'<span class="tx">'+esc(f)+'</span></button>')))+'</div>';}
   $('#side').innerHTML='<div class="no f"><span><b>STEP 0'+n+'</b> / 05</span><span class="track"><i style="transform:scaleX('+(n/5)+')"></i></span></div><h2>'+L(T)+'</h2><p class="f">'+esc(P)+'</p>'+(chips(n)?'<div class="chips f">'+chips(n)+'</div>':'');
   $('#bh').innerHTML='<div class="bt f"><b>'+BOX[n]+'</b><small id="cnt">'+count(n)+'</small></div>';
   $('#bb').innerHTML=B; $('#bb').scrollTop=0;
@@ -466,9 +517,12 @@ function result(animate){
   const cond=[['학과',st.dep],['학년',st.grade],['희망 직무',st.job==='?'?'아직 모름':st.job]];
   let h='<div class="rtop"><div><div class="eyebrow ln"><span>추천 결과</span></div><h2>'+L('<em>'+esc(st.dep)+'</em> '+esc(st.grade)+'에게\n맞는 선샤인 프로그램')+'</h2><div class="cond f">'+cond.map(c=>'<span><b>'+c[0]+'</b>'+esc(c[1])+'</span>').join('')+'</div></div></div>';
   h+='<section class="sec"><h3>내 고민에 맞는 선샤인 프로그램</h3><p class="sub">신청할 수 있는 프로그램 '+R.E.list.length+'개 중 상위 3개예요. 고민 '+W_WORRY+'점 · 참여 방식 '+W_METHOD+'점 · 선배 '+W_SENIOR+'점, 100점 만점으로 계산했어요.</p>';
-  h+=R.top.length?'<div class="top3 s">'+S(R.top.map((x,i)=>{const a=W_WORRY*x.w,b=W_METHOD*x.m,c=W_SENIOR*x.s;return '<article class="pc"><span class="rk">0'+(i+1)+'</span><div class="nm">'+esc(x.p.n)+'</div>'+(x.wq?'<div class="wq"><span>'+esc(x.wq)+'</span></div>':'')+'<div class="why">'+esc(x.why)+'</div><span class="sp"></span>'+
+  const card=(x,i)=>{const a=W_WORRY*x.w,b=W_METHOD*x.m,c=W_SENIOR*x.s;return '<article class="pc"><span class="rk">'+String(i+1).padStart(2,'0')+'</span><div class="nm">'+esc(x.p.n)+'</div>'+(x.wq?'<div class="wq"><span>'+esc(x.wq)+'</span></div>':'')+'<div class="why">'+esc(x.why)+'</div><span class="sp"></span>'+
     '<div class="stack"><i class="a" style="width:'+a+'%"></i><i class="b" style="width:'+b+'%"></i><i class="c" style="width:'+c+'%"></i></div><div class="leg">'+tipRow(x,R,a,b,c)+'</div>'+
-    '<div class="ft"><span class="meta">'+esc([x.p.m.join(', '),per(x.p)].filter(Boolean).join(' · '))+'</span>'+link(x.p)+'</div></article>';}))+'</div>':'<p class="none">지금 신청할 수 있는 프로그램이 없어요.</p>';
+    '<div class="ft"><span class="meta">'+esc([x.p.m.join(', '),per(x.p)].filter(Boolean).join(' · '))+'</span>'+link(x.p)+'</div></article>';};
+  const last=TOP1+R.more.length, moreTx=R.more.length===1?'4위 더보기':'4~'+last+'위 더보기';
+  h+=R.top.length?'<div class="top3 s">'+S(R.top.map(card))+'</div>':'<p class="none">지금 신청할 수 있는 프로그램이 없어요.</p>';
+  if(R.more.length) h+='<div id="morewrap"'+(st.moreTop?'':' hidden')+'><div class="top3 s">'+S(R.more.map((x,i)=>card(x,i+TOP1)))+'</div><p class="fine mnote">4위부터도 같은 종류는 1개만 보여줘요.'+(R.codes.length?' 고민과 맞는 정도가 '+Math.round(MIN_FIT*100)+'% 이상인 프로그램만 최대 '+TOP1_MAX+'위까지 보여줘요.':'')+'</p></div><div class="morebar"><button type="button" class="btn line" data-a="moretop" data-tx="'+moreTx+'">'+(st.moreTop?'접기':moreTx)+'</button></div>';
   h+='</section><section class="sec"><h3>나와 비슷한 선배가 도움 받은 활동</h3><p class="sub">'+esc(R.sim.label)+' 선배 '+R.sim.n.toLocaleString()+'명 기준이에요. 활동에 참여한 선배 중 4~5점(5점 만점)으로 도움 됐다고 답한 비율이 높은 순서예요. 참여한 선배가 '+MIN_PART+'명보다 적은 활동은 더 넓은 선배 집단으로 계산했어요.</p>';
   h+='<div class="acts s">'+S(R.ranked.map((r,i)=>'<div class="ac" id="ac'+r.i+'"><span class="rk">'+(i+1)+'</span><div><div class="nm">'+esc(an(r.name))+'</div><div class="pct"><b>'+pct(r.rate)+'</b><span>참여한 선배 '+r.part.toLocaleString()+'명 중 '+r.help.toLocaleString()+'명'+(r.wide?' · '+esc(r.from==='전체'?'서울권 졸업생 전체':'같은 '+r.from+' 선배')+' 기준':'')+'</span></div><div class="bar"><i style="width:'+Math.round(r.rate*100)+'%"></i></div></div><div class="ps">'+actBody(r)+'</div></div>'))+'</div></section>';
   h+='<p class="fine">선샤인 링크는 학교 계정으로 로그인한 뒤 열려요. 선배 데이터: 대졸자직업이동경로조사(GOMS) 2016~2019, 서울권 4년제 졸업생 14,673명. 30명 이상인 집단의 합계만 사용해요.</p>';
@@ -478,20 +532,37 @@ function result(animate){
 
 /* 전환 */
 function go(p){st.p=p; $('#stage').dataset.p=p; $('#hact').hidden=p!==2;}
-const RESET={scr:1,q:'',dep:'',job:'',grade:'',worries:{},forms:{},more:{}};
+/* 로딩: 결과 화면이 나오기 전에 계산 단계를 잠깐 보여줌 */
+const LD={t:[]};
+(function(){let s=11; const rnd=()=>{s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff;}; let h='';
+  for(let i=0;i<45;i++){const p=rnd()<.34; h+='<i'+(p?' class="p" style="--d:'+Math.round(250+rnd()*1500)+'"':'')+'></i>';} $('#ldots').innerHTML=h;})();
+function stopLoad(){LD.t.forEach(clearTimeout); LD.t=[]; const el=$('#load'); el.classList.remove('on'); el.hidden=true; st.busy=0;}
+function loadResult(){
+  if(st.busy) return; st.busy=1; st.moreTop=false; st.more={}; result(false);
+  const R=st.R, el=$('#load'), T=[['l1','신청할 수 있는 프로그램 '+R.E.list.length+'개 확인'],['l2','비슷한 선배 '+R.sim.n.toLocaleString()+'명 찾기'],['l3','고민 · 참여 방식 · 선배 점수 계산']];
+  T.forEach(([id,tx])=>{const li=$('#'+id); li.textContent=tx; li.classList.remove('on');});
+  el.hidden=false; void el.offsetWidth; el.classList.add('on');
+  const at=(ms,f)=>LD.t.push(setTimeout(f,ms));
+  T.forEach(([id],i)=>at(450+i*620,()=>$('#'+id).classList.add('on')));
+  at(500,()=>{const sg=$('#stage'); sg.style.transition='none'; go(2); $('#hact').hidden=true; $('#res').scrollTop=0; void sg.offsetWidth; sg.style.transition='';});
+  at(2600,()=>{el.classList.remove('on'); $('#hact').hidden=false; play($('#res'));});
+  at(3050,()=>{el.hidden=true; st.busy=0; LD.t=[];});
+}
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'); if(!b||b.disabled) return;
   const a=b.dataset.a, v=b.dataset.v;
   if(a==='start'){step(true); go(1); return;}
-  if(a==='home'){go(0); play($('#home'),2600); return;}
+  if(a==='home'){stopLoad(); Object.assign(st,fresh()); step(false); go(0); play($('#home'),2600); return;}
   if(a==='dep'){st.dep=v; single(b); setTimeout(()=>{st.scr=2; step(true);},220); return;}
   if(a==='grade'){st.grade=v; single(b); refresh(); return;}
   if(a==='job'){st.job=v; single(b); refresh(); return;}
   if(a==='worry'){if(st.worries[v]) delete st.worries[v]; else st.worries[v]=1; mark(b,!!st.worries[v]); refresh(); return;}
-  if(a==='form'){if(st.forms[v]) delete st.forms[v]; else st.forms[v]=1; mark(b,!!st.forms[v]); refresh(); return;}
-  if(a==='go'){ if(v==='rank'){result(true); go(2);} else {st.scr=+v; step(true); if(st.p!==1) go(1);} return;}
+  if(a==='form'){if(st.forms[v]) delete st.forms[v]; else st.forms[v]=1; mark(b,!!st.forms[v]); st.noForm=false; mark(b.parentElement.querySelector('[data-a="noform"]'),false); refresh(); return;}
+  if(a==='noform'){st.noForm=!st.noForm; st.forms={}; b.parentElement.querySelectorAll('.row').forEach(x=>mark(x,x===b&&st.noForm)); refresh(); return;}
+  if(a==='moretop'){st.moreTop=!st.moreTop; const w=$('#morewrap'); w.hidden=!st.moreTop; b.textContent=st.moreTop?'접기':b.dataset.tx; if(st.moreTop) play(w,1600); return;}
+  if(a==='go'){ if(v==='rank'){loadResult();} else {st.scr=+v; step(true); if(st.p!==1) go(1);} return;}
   if(a==='more'){ if(st.more[v]) delete st.more[v]; else st.more[v]=1; const r=st.R.ranked.find(x=>'a'+x.i===v); $('#ac'+r.i+' .ps').innerHTML=actBody(r); return;}
-  if(a==='reset'){Object.assign(st,RESET); step(true); go(1); return;}
+  if(a==='reset'){Object.assign(st,fresh()); step(true); go(1); return;}
 });
 document.addEventListener('input',e=>{ if(e.target.id!=='depq') return; st.q=e.target.value; $('#deplist').innerHTML=depRows(); });
 addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='depq'){const f=$('#deplist [data-a="dep"]'); if(f) f.click();} });
