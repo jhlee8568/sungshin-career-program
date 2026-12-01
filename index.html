@@ -576,8 +576,8 @@ document.addEventListener('click',e=>{
   if(a==='start'){step(true); go(1); return;}
   if(a==='home'){stopLoad(); Object.assign(st,fresh()); step(false); go(0); play($('#home'),2600); return;}
   if(a==='dep'){st.dep=v; single(b); setTimeout(()=>{st.scr=2; step(true);},220); return;}
-  if(a==='grade'){st.grade=v; single(b); refresh(); return;}
-  if(a==='job'){st.job=v; single(b); refresh(); return;}
+  if(a==='grade'){st.grade=v; single(b); refresh(); setTimeout(()=>{if(st.scr===2&&st.p===1){st.scr=3; step(true);}},220); return;}
+  if(a==='job'){st.job=v; single(b); refresh(); setTimeout(()=>{if(st.scr===3&&st.p===1){st.scr=4; step(true);}},220); return;}
   if(a==='worry'){if(st.worries[v]) delete st.worries[v]; else st.worries[v]=1; mark(b,!!st.worries[v]); refresh(); return;}
   if(a==='form'){if(st.forms[v]) delete st.forms[v]; else st.forms[v]=1; mark(b,!!st.forms[v]); st.noForm=false; mark(b.parentElement.querySelector('[data-a="noform"]'),false); refresh(); return;}
   if(a==='noform'){st.noForm=!st.noForm; st.forms={}; b.parentElement.querySelectorAll('.row').forEach(x=>mark(x,x===b&&st.noForm)); refresh(); return;}
