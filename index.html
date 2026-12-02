@@ -177,7 +177,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ac .nm{font-size:var(--t4);font-weight:700;letter-spacing:-.01em}
 .ac .pct{display:flex;align-items:baseline;gap:8px;margin-top:12px}
 .ac .pct b{font-family:Inter,sans-serif;font-size:28px;font-weight:700;letter-spacing:-.03em}
-.ac .pct span{font-size:var(--t2);color:var(--mut)}
+.ac .cnt{font-size:var(--t2);color:var(--mut);margin-top:8px}
 .ac .bar{height:6px;border-radius:6px;background:var(--soft);margin-top:10px;overflow:hidden}
 .ac .bar i{display:block;height:100%;background:var(--pri);border-radius:6px}
 .ac .lab{font-size:var(--t1);font-weight:600;color:var(--mut);margin-bottom:6px}
@@ -526,7 +526,7 @@ function result(animate){
   h+=R.top.length?'<div class="top3 s">'+S(R.top.map(card))+'</div>':'<p class="none">지금 신청할 수 있는 프로그램이 없어요.</p>';
   if(R.more.length) h+='<div id="morewrap"'+(st.moreTop?'':' hidden')+'><div class="top3 s">'+S(R.more.map((x,i)=>card(x,i+TOP1)))+'</div></div><div class="morebar"><button type="button" class="btn line" data-a="moretop" data-tx="'+moreTx+'">'+(st.moreTop?'접기':moreTx)+'</button></div>';
   h+='</section><section class="sec"><h3>나와 비슷한 선배가 도움 받은 활동</h3><p class="sub">'+esc(R.sim.label)+' 선배 '+R.sim.n.toLocaleString()+'명 기준이에요. 활동에 참여한 선배 중 4~5점(5점 만점)으로 도움 됐다고 답한 비율이 높은 순서예요.</p>';
-  h+='<div class="acts s">'+S(R.ranked.map((r,i)=>'<div class="ac" id="ac'+r.i+'"><span class="rk">'+(i+1)+'</span><div><div class="nm">'+esc(an(r.name))+'</div><div class="pct"><b>'+pct(r.rate)+'</b><span>참여한 선배 '+r.part.toLocaleString()+'명 중 '+r.help.toLocaleString()+'명'+(r.wide?' · '+esc(r.from==='전체'?'서울권 졸업생 전체':'같은 '+r.from+' 선배')+' 기준':'')+'</span></div><div class="bar"><i style="width:'+Math.round(r.rate*100)+'%"></i></div></div><div class="ps">'+actBody(r)+'</div></div>'))+'</div></section>';
+  h+='<div class="acts s">'+S(R.ranked.map((r,i)=>'<div class="ac" id="ac'+r.i+'"><span class="rk">'+(i+1)+'</span><div><div class="nm">'+esc(an(r.name))+'</div><div class="pct"><b>'+pct(r.rate)+'</b></div><div class="bar"><i style="width:'+Math.round(r.rate*100)+'%"></i></div><div class="cnt">참여한 선배 '+r.part.toLocaleString()+'명 중 '+r.help.toLocaleString()+'명</div></div><div class="ps">'+actBody(r)+'</div></div>'))+'</div></section>';
   h+='<p class="fine">선샤인 프로그램은 성신여자대학교 포털 로그인 후 확인할 수 있어요.</p>';
   $('#rin').innerHTML=h; st.R=R;
   if(animate){$('#res').scrollTop=0; play($('#res'));}
