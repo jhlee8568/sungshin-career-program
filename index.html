@@ -30,6 +30,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .hd>*{pointer-events:auto}
 .brand{font-family:Inter,sans-serif;font-size:var(--t4);font-weight:700;letter-spacing:-.02em}
 .refs{display:flex;gap:6px}
+.hid{position:fixed;left:0;bottom:0;width:56px;height:56px;z-index:60;cursor:pointer}
 .hact{margin-left:auto;display:flex;gap:8px}
 .btn.sm{height:40px;padding:0 18px;font-size:var(--t2)}
 .hact .btn.line{background:var(--surface)}
@@ -276,6 +277,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   .bf{padding:10px 14px 12px}
   .bf .btn{height:46px;padding:0 20px;font-size:15px}
   .bf .btn.txt{padding:0 4px;font-size:13px}
+  .hid{display:none}
   .row{min-height:54px;padding-top:13px;padding-bottom:13px;line-height:1.4}
   .cj{aspect-ratio:4/5.6}
   .cj img{z-index:2;height:56%;bottom:8px}
@@ -291,7 +293,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </style>
 </head>
 <body>
-<header class="hd"><button type="button" class="brand" data-a="home" aria-label="Sunshine 처음 화면">Sunshine</button><a href="algorithm.html" tabindex="-1" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:24px;height:24px;z-index:60;cursor:default"></a><div class="hact" id="hact" hidden><button type="button" class="btn line sm" data-a="go" data-v="5">다시 선택하기</button><button type="button" class="btn pri sm" data-a="reset">처음부터</button></div></header>
+<header class="hd"><button type="button" class="brand" data-a="home" aria-label="Sunshine 처음 화면">Sunshine</button><a href="algorithm.html" class="hid" tabindex="-1" aria-hidden="true"></a><div class="hact" id="hact" hidden><button type="button" class="btn line sm" data-a="go" data-v="5">다시 선택하기</button><button type="button" class="btn pri sm" data-a="reset">처음부터</button></div></header>
 <div class="load" id="load" hidden role="status"><div class="lin"><div class="lsp" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div><b class="lt">추천 프로그램을 분석중이에요</b><ul class="lsteps"><li id="l1"></li><li id="l2"></li><li id="l3"></li></ul></div></div>
 <div class="stage" id="stage" data-p="0">
   <section class="pane home in-anim" id="home">
