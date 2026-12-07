@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Sunshine</title>
+<title>ShineFit</title>
 <!-- 아이콘: Phosphor Icons (duotone), MIT License, https://phosphoricons.com · Iconify를 통해 받음 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%236348AE'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* Sunshine
+/* ShineFit
    - 화면 3장(홈 · 단계 · 결과)을 세로로 쌓고, 페이지 스크롤 대신 무대(stage)를 위아래로 옮겨 전환
    - 단계 화면은 고정. 긴 목록만 상자 안에서 스크롤
    - 선택할 때는 다시 그리지 않고 그 자리에서 상태만 바꿈 (튀지 않게) */
@@ -293,13 +293,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </style>
 </head>
 <body>
-<header class="hd"><button type="button" class="brand" data-a="home" aria-label="Sunshine 처음 화면">Sunshine</button><a href="algorithm.html" class="hid" tabindex="-1" aria-hidden="true"></a><div class="hact" id="hact" hidden><button type="button" class="btn line sm" data-a="go" data-v="5">다시 선택하기</button><button type="button" class="btn pri sm" data-a="reset">처음부터</button></div></header>
+<header class="hd"><button type="button" class="brand" data-a="home" aria-label="ShineFit 처음 화면">ShineFit</button><a href="algorithm.html" class="hid" tabindex="-1" aria-hidden="true"></a><div class="hact" id="hact" hidden><button type="button" class="btn line sm" data-a="go" data-v="5">다시 선택하기</button><button type="button" class="btn pri sm" data-a="reset">처음부터</button></div></header>
 <div class="load" id="load" hidden role="status"><div class="lin"><div class="lsp" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div><b class="lt">추천 프로그램을 분석중이에요</b><ul class="lsteps"><li id="l1"></li><li id="l2"></li><li id="l3"></li></ul></div></div>
 <div class="stage" id="stage" data-p="0">
   <section class="pane home in-anim" id="home">
     <canvas class="dots" id="dots" aria-hidden="true"></canvas>
     <div class="in">
-      <div class="ttl"><h1><span class="ln"><span class="brandword">Sunshine</span></span><span class="ln"><span>나의 진로 선택을 위한</span></span><span class="ln"><span>학교 프로그램 추천</span></span></h1></div>
+      <div class="ttl"><h1><span class="ln"><span class="brandword">ShineFit</span></span><span class="ln"><span>나의 진로 선택을 위한</span></span><span class="ln"><span>학교 프로그램 추천</span></span></h1></div>
       <p class="f">선샤인에는 프로그램이 수백 개나 있지만, 지금 나에게 필요한 게 무엇인지 고르기는 어려워요.<br>나와 같은 학과, 같은 직무로 취업한 서울권 대학 선배들이 실제로 도움 받은 활동을 바탕으로<br>지금 해야 할 취업 준비와 성신여대 학교 프로그램을 추천해드릴게요.</p>
       <button type="button" class="btn pri lg f" data-a="start">시작하기</button>
     </div>
